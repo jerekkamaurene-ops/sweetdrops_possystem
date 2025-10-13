@@ -1,38 +1,240 @@
-.App {
+
+body {
+  background: #181926;
+  color: #e2dfec;
+  font-family: 'Montserrat', Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  background: #232946;
+  border-radius: 16px;
+  box-shadow: 0 2px 16px #0002;
+  margin: 32px auto;
+  padding: 32px 24px;
+  max-width: 640px;
+  min-width: 320px;
+}
+
+#login-container {
+  max-width: 340px;
+  min-width: 240px;
+  padding: 24px 18px;
+}
+
+#login-form h2 {
+  margin-bottom: 18px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+.form-group label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: 15px;
+}
+.form-group input, .form-group select {
+  width: 100%;
+  padding: 7px 10px;
+  border-radius: 6px;
+  border: 1px solid #a388e3;
+  background: #181926;
+  color: #e2dfec;
+  font-size: 15px;
+}
+
+#login-btn {
+  width: 100%;
+  padding: 8px 0;
+  background: #a388e3;
+  color: #181926;
+  border: none;
+  border-radius: 6px;
+  font-weight: bold;
+  font-size: 16px;
+  margin-top: 10px;
+  cursor: pointer;
+}
+#login-btn:disabled {
+  background: #888;
+  color: #ccc;
+}
+
+.error {
+  color: #ff8f9c;
+  font-size: 14px;
+  margin-top: 8px;
+}
+.success {
+  color: #a3e3a3;
+  font-size: 14px;
+  margin-top: 8px;
+}
+
+.logout {
+  float: right;
+  background: #ff8f9c;
+  color: #232946;
+  border: none;
+  border-radius: 6px;
+  padding: 6px 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.tabs {
+  margin: 18px 0 24px 0;
+}
+.tabs button {
+  background: #232946;
+  color: #a388e3;
+  border: 1px solid #a388e3;
+  border-radius: 6px 6px 0 0;
+  padding: 8px 18px;
+  margin-right: 8px;
+  font-size: 16px;
+  cursor: pointer;
+}
+.tabs button.active {
+  background: #a388e3;
+  color: #232946;
+  font-weight: bold;
+}
+
+.flex-row {
+  display: flex;
+  gap: 18px;
+  margin-bottom: 10px;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-top: 18px;
+  background: #181926;
+  border-radius: 8px;
+  overflow: hidden;
+}
+th, td {
+  padding: 8px 10px;
+  border-bottom: 1px solid #232946;
+  text-align: left;
+}
+th {
+  background: #232946;
+  color: #a388e3;
+  font-weight: bold;
+}
+tr:last-child td {
+  border-bottom: none;
+}
+.actions button, .mini-btn {
+  background: #a388e3;
+  color: #232946;
+  border: none;
+  border-radius: 4px;
+  padding: 4px 10px;
+  font-size: 13px;
+  cursor: pointer;
+  margin-right: 4px;
+}
+.actions button:last-child, .mini-btn:last-child {
+  margin-right: 0;
+}
+.total {
+  font-weight: bold;
+  color: #a388e3;
+}
+
+#receipt-modal {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.receipt {
+  background: #232946;
+  border-radius: 12px;
+  box-shadow: 0 2px 16px #0005;
+  padding: 24px 18px;
+  min-width: 320px;
+  max-width: 400px;
+  color: #e2dfec;
+}
+.receipt h3 {
+  margin-top: 0;
+  color: #a388e3;
+}
+.center {
   text-align: center;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
-  min-height: 100vh;
+.logo-container {
   display: flex;
   flex-direction: column;
   align-items: center;
-  justify-content: center;
-  font-size: calc(10px + 2vmin);
-  color: white;
+  margin-bottom: 18px;
+}
+.vapeshop-logo {
+  width: 64px;
+  height: 64px;
+  margin-bottom: 8px;
+}
+.logo-text {
+  font-size: 22px;
+  font-weight: bold;
+  color: #a388e3;
+  letter-spacing: 1px;
 }
 
-.App-link {
-  color: #61dafb;
+/* Vape smoke overlay */
+.smoke {
+  position: fixed;
+  top: 0; left: 0; width: 100vw; height: 100vh;
+  pointer-events: none;
+  z-index: 0;
+}
+.smoke span {
+  position: absolute;
+  border-radius: 50%;
+  opacity: 0.18;
+  background: linear-gradient(135deg, #a388e3 0%, #fff 100%);
+}
+.smoke .s1 {
+  width: 180px; height: 80px; left: 10vw; top: 8vh;
+  animation: smoke1 8s infinite linear;
+}
+.smoke .s2 {
+  width: 120px; height: 60px; left: 60vw; top: 12vh;
+  animation: smoke2 10s infinite linear;
+}
+.smoke .s3 {
+  width: 140px; height: 70px; left: 30vw; top: 18vh;
+  animation: smoke3 12s infinite linear;
+}
+.smoke .s4 {
+  width: 100px; height: 40px; left: 80vw; top: 6vh;
+  animation: smoke4 14s infinite linear;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
-  }
-  to {
-    transform: rotate(360deg);
-  }
+@keyframes smoke1 {
+  0% { transform: translateY(0) scale(1); opacity: 0.18; }
+  50% { transform: translateY(-30px) scale(1.1); opacity: 0.12; }
+  100% { transform: translateY(0) scale(1); opacity: 0.18; }
+}
+@keyframes smoke2 {
+  0% { transform: translateY(0) scale(1); opacity: 0.18; }
+  50% { transform: translateY(-20px) scale(1.08); opacity: 0.10; }
+  100% { transform: translateY(0) scale(1); opacity: 0.18; }
+}
+@keyframes smoke3 {
+  0% { transform: translateY(0) scale(1); opacity: 0.18; }
+  50% { transform: translateY(-25px) scale(1.12); opacity: 0.14; }
+  100% { transform: translateY(0) scale(1); opacity: 0.18; }
+}
+@keyframes smoke4 {
+  0% { transform: translateY(0) scale(1); opacity: 0.18; }
+  50% { transform: translateY(-15px) scale(1.05); opacity: 0.09; }
+  100% { transform: translateY(0) scale(1); opacity: 0.18; }
 }
